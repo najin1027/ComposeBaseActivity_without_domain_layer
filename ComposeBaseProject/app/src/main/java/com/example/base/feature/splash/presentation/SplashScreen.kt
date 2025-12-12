@@ -25,25 +25,39 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.navigation.NavController
 import com.example.base.R
+import com.example.base.ui.navigation.AppRoute.MAIN
 import com.example.base.ui.theme.ComposeBaseProjectTheme
 import kotlinx.coroutines.launch
 
 @Composable
-fun SplashScreen() {
-    val scope = rememberCoroutineScope()
-    val alpha = remember { Animatable(0f) }
-    val scale = remember { Animatable(0.9f) } // 90% → 100%
+fun SplashScreen(onNavigateToMain: () -> Unit ,
+                 viewModel : SplashViewModel = hiltViewModel()) {
 
     LaunchedEffect(Unit) {
-        // 페이드인 & 살짝 확대
-        scope.launch { alpha.animateTo(1f, tween(600, easing = FastOutSlowInEasing)) }
-        scope.launch { scale.animateTo(1f, tween(800, easing = FastOutSlowInEasing)) }
+        viewModel.effectChannel.collect { effect ->
+            when (effect) {
+                is SplashContract.SplashEffect.NavigateToMain -> {
+                    onNavigateToMain()
+                }
+            }
+        }
     }
 
-    // 시스템 뒤로가기로 스플래시에서 바로 종료되는 것 방지(선택)
-    BackHandler(enabled = true) { /* 무시 */ }
 
+    BackHandler(enabled = true) {
+
+    }
+
+
+    SplashScreenContent()
+}
+
+@Composable
+fun SplashScreenContent() {
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -51,6 +65,7 @@ fun SplashScreen() {
         contentAlignment = Alignment.Center
     ) {
 
+        Text("Splash" , fontSize = 60.sp)
     }
 }
 
@@ -59,6 +74,6 @@ fun SplashScreen() {
 @Composable
 fun SplashPreview() {
     ComposeBaseProjectTheme {
-        SplashScreen()
+        SplashScreenContent()
     }
 }

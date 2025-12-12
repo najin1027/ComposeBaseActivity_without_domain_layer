@@ -12,7 +12,7 @@ import javax.inject.Singleton
 object DatabaseModule {
 
     @Module
-    @InstallIn(SingletonComponent::class) // 앱의 생명주기 동안 유지되도록 설정
+    @InstallIn(SingletonComponent::class)
     object DatabaseModule {
 //        @Provides
 //        @Singleton

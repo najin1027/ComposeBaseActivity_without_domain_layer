@@ -13,7 +13,7 @@ import retrofit2.Retrofit
 import javax.inject.Singleton
 
 @Module
-@InstallIn(SingletonComponent::class) // ViewModel의 생명주기에 맞게 설정
+@InstallIn(SingletonComponent::class)
 abstract class HomeModule {
 
     @Binds

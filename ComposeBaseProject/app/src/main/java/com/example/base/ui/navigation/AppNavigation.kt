@@ -4,7 +4,11 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.example.base.feature.splash.presentation.SplashRoute
+import com.example.base.feature.main.presentation.MainScreen
+import com.example.base.feature.splash.presentation.SplashScreen
+import com.example.base.ui.navigation.AppRoute.MAIN
+import com.example.base.ui.navigation.AppRoute.SETTING
+import com.example.base.ui.navigation.AppRoute.SPLASH
 
 @Composable
 fun AppNavigation() {
@@ -12,22 +16,28 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = "splash"
+        startDestination = SPLASH
     ) {
-        composable("splash") {
-            SplashRoute(
-                onFinished = {
-                    navController.navigate("home") {
-                        popUpTo("splash") { inclusive = true } // 스택에서 스플래시 제거
+        composable(SPLASH) {
+            SplashScreen(onNavigateToMain = {
+                navController.navigate(MAIN) {
+                    popUpTo(SPLASH) {
+                        inclusive = true
                     }
                 }
-            )
+            })
         }
-        composable("home") {
-//            HomeScreen()
+        composable(route = MAIN) {
+            MainScreen()
         }
-        composable("settings") {
+        composable(SETTING) {
 //            SettingsScreen()
         }
     }
+}
+
+object AppRoute {
+    const val SPLASH = "splash"
+    const val MAIN = "main"
+    const val SETTING = "settings"
 }
